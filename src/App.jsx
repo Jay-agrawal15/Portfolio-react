@@ -1,14 +1,13 @@
+
 import Navbar from "./components/Navbar"
 import Hero from "./sections/Hero"
 import About from "./sections/About"
 import Skills from "./sections/Skills"
-import Research from "./sections/Research"
+import Experience from "./sections/Experience"
 import Projects from "./sections/Projects"
+import Research from "./sections/Research"
 import Contact from "./sections/Contact"
 import Footer from "./components/Footer"
-import Experience from "./sections/Experience"
-
-
 
 function App() {
   return (
@@ -16,21 +15,25 @@ function App() {
 
       <Navbar />
 
-      <Hero />
+      <main>
 
-      <About />
+        <Hero />
 
-      <Skills />
+        <About />
 
-      <Research />
+        <Skills />
 
-      <Experience />
+        <Experience />
 
-      <Projects />
+        <Projects />
 
-      <Contact />
+        <Research />
 
-      <Footer/>
+        <Contact />
+
+      </main>
+
+      <Footer />
 
     </div>
   )

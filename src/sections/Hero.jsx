@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion"
 import profile from "../assets/profile.png"
 
@@ -13,7 +14,7 @@ function Hero() {
 
       <div className="absolute bottom-10 right-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl"></div>
 
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+      <div className="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center relative z-10">
 
         {/* Left Content */}
         <motion.div
@@ -31,14 +32,23 @@ function Hero() {
 
           </h2>
 
-          <h3 className="mt-6 text-2xl md:text-3xl text-gray-300 font-semibold">
+          {/* Professional Title */}
+          <h3 className="mt-6 text-2xl md:text-3xl text-gray-200 font-semibold">
             AI/ML Engineer
           </h3>
 
+          {/* Specializations */}
+          <p className="mt-3 text-cyan-400 text-base md:text-lg font-medium leading-relaxed">
+            Generative AI | LLMs & RAG | Machine Learning
+          </p>
+
+          {/* Professional Introduction */}
           <p className="mt-6 text-gray-400 text-lg leading-relaxed max-w-2xl">
-            Passionate about Artificial Intelligence,
-            Deep Learning, Computer Vision,
-            and AI-powered applications.
+            Building intelligent AI applications, Retrieval-Augmented
+            Generation (RAG) systems, and LLM-powered solutions.
+            Combining machine learning, deep learning, and backend
+            development to solve real-world problems through
+            practical AI applications.
           </p>
 
           {/* Buttons */}
@@ -108,8 +118,8 @@ function Hero() {
 
             <img
               src={profile}
-              alt="profile"
-              className="relative rounded-3xl w-[320px] md:w-[380px] border border-gray-700 shadow-2xl"
+              alt="Jay Agrawal - AI/ML Engineer"
+              className="relative rounded-3xl w-full max-w-[320px] md:max-w-[380px] border border-gray-700 shadow-2xl"
             />
 
           </div>

@@ -38,7 +38,7 @@ function Contact() {
 
   return (
     <section
-      id="Contact"
+      id="contact"
       className="bg-black text-white py-24 min-h-screen"
     >
 

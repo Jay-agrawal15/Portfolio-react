@@ -1,11 +1,40 @@
+
 const skillCategories = [
   {
-    title: "Programming & Core",
+    title: "Programming & Databases",
 
     skills: [
       "Python",
-      "Git",
-      "GitHub",
+      "SQL",
+      "SQLite",
+    ],
+  },
+
+  {
+    title: "Generative AI & LLMs",
+
+    skills: [
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "LangChain",
+      "Ollama",
+      "Prompt Engineering",
+      "Structured Output Generation",
+    ],
+  },
+
+  {
+    title: "Information Retrieval",
+
+    skills: [
+      "FAISS",
+      "BM25",
+      "Sentence Transformers",
+      "Vector Embeddings",
+      "Semantic Search",
+      "Hybrid Search",
+      "Cross-Encoder Reranking",
     ],
   },
 
@@ -15,31 +44,14 @@ const skillCategories = [
     skills: [
       "Machine Learning",
       "Deep Learning",
+      "Scikit-learn",
       "TensorFlow",
       "Keras",
-      "Scikit-Learn",
+      "PyTorch",
+      "XGBoost",
       "ANN",
+      "CNN",
       "Transfer Learning",
-    ],
-  },
-
-  {
-    title: "Computer Vision",
-
-    skills: [
-      "OpenCV",
-      "Computer Vision",
-    ],
-  },
-
-  {
-    title: "LLM & RAG",
-
-    skills: [
-      "LangChain",
-      "RAG",
-      "LLMs",
-      "FAISS",
     ],
   },
 
@@ -48,17 +60,38 @@ const skillCategories = [
 
     skills: [
       "FastAPI",
+      "REST APIs",
+      "Pydantic",
+      "React",
       "Docker",
+      "Git",
+      "GitHub",
       "Streamlit",
     ],
   },
 
   {
-    title: "Data & Visualization",
+    title: "Data & Document Processing",
 
     skills: [
       "Pandas",
       "NumPy",
+      "PyMuPDF",
+      "PyPDF",
+      "python-docx",
+      "OpenCV",
+      "Computer Vision",
+      "Feature Engineering",
+    ],
+  },
+
+  {
+    title: "Optimization & Visualization",
+
+    skills: [
+      "Differential Evolution",
+      "Hyperparameter Tuning",
+      "Model Evaluation",
       "Matplotlib",
       "Seaborn",
     ],
@@ -84,8 +117,13 @@ function Skills() {
 
           {skillCategories.map((category, index) => (
             <div
-              key={index}
-              className="bg-[#111827] border border-gray-800 rounded-3xl p-8 hover:border-cyan-400 transition duration-300"
+              key={category.title}
+              className={`bg-[#111827] border border-gray-800 rounded-3xl p-6 md:p-8 hover:border-cyan-400 transition duration-300 ${
+                skillCategories.length % 2 !== 0 &&
+                index === skillCategories.length - 1
+                  ? "md:col-span-2"
+                  : ""
+              }`}
             >
 
               {/* Category Title */}
@@ -94,11 +132,11 @@ function Skills() {
               </h3>
 
               {/* Skills */}
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3 md:gap-4">
 
-                {category.skills.map((skill, skillIndex) => (
+                {category.skills.map((skill) => (
                   <span
-                    key={skillIndex}
+                    key={skill}
                     className="bg-cyan-400/10 text-cyan-400 px-4 py-2 rounded-xl text-sm font-medium hover:bg-cyan-400 hover:text-black transition duration-300"
                   >
                     {skill}

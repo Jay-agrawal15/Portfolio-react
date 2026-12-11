@@ -1,3 +1,4 @@
+
 import {
   FaGithub,
   FaLinkedin,
@@ -17,8 +18,12 @@ function Footer() {
             Jay Agrawal
           </h3>
 
-          <p className="text-gray-400 mt-2 text-sm">
+          <p className="text-gray-300 mt-2 text-sm font-medium">
             AI/ML Engineer
+          </p>
+
+          <p className="text-gray-400 mt-2 text-sm leading-relaxed">
+            Generative AI | LLMs & RAG | Machine Learning
           </p>
 
         </div>
@@ -30,7 +35,9 @@ function Footer() {
             href="https://github.com/Jay-agrawal15"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-400 hover:text-cyan-400 transition duration-300"
+            aria-label="GitHub Profile"
+            title="GitHub"
+            className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition duration-300"
           >
             <FaGithub />
           </a>
@@ -39,14 +46,18 @@ function Footer() {
             href="https://linkedin.com/in/jay-agrawal-87321a215"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-400 hover:text-cyan-400 transition duration-300"
+            aria-label="LinkedIn Profile"
+            title="LinkedIn"
+            className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition duration-300"
           >
             <FaLinkedin />
           </a>
 
           <a
             href="mailto:agrawaljay654@gmail.com"
-            className="text-gray-400 hover:text-cyan-400 transition duration-300"
+            aria-label="Send Email"
+            title="Email"
+            className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition duration-300"
           >
             <FaEnvelope />
           </a>
@@ -56,9 +67,13 @@ function Footer() {
       </div>
 
       {/* Bottom */}
-      <div className="text-center text-gray-500 text-sm mt-8">
+      <div className="max-w-7xl mx-auto px-6 mt-8">
 
-        © 2026 Jay Agrawal. All rights reserved.
+        <div className="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+
+          © {new Date().getFullYear()} Jay Agrawal. All rights reserved.
+
+        </div>
 
       </div>
 

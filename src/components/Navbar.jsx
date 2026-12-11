@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import { HiMenu, HiX } from "react-icons/hi"
 
@@ -18,13 +19,8 @@ const navLinks = [
   },
 
   {
-    name: "Research",
-    path: "#research",
-  },
-
-  {
-  name: "Experience",
-  path: "#Experience",
+    name: "Experience",
+    path: "#experience",
   },
 
   {
@@ -33,8 +29,13 @@ const navLinks = [
   },
 
   {
+    name: "Research",
+    path: "#research",
+  },
+
+  {
     name: "Contact",
-    path: "#Contact",
+    path: "#contact",
   },
 ]
 
@@ -49,20 +50,21 @@ function Navbar() {
         {/* Logo */}
         <a
           href="#home"
-          className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+          onClick={() => setMenuOpen(false)}
+          className="text-xl md:text-2xl font-bold whitespace-nowrap bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
         >
           Jay Agrawal
         </a>
 
         {/* Desktop Navbar */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
 
-          {navLinks.map((link, index) => (
-            <li key={index}>
+          {navLinks.map((link) => (
+            <li key={link.name}>
 
               <a
                 href={link.path}
-                className="text-gray-300 hover:text-cyan-400 transition duration-300 relative group"
+                className="text-gray-300 hover:text-cyan-400 transition duration-300 relative group whitespace-nowrap"
               >
                 {link.name}
 
@@ -78,8 +80,12 @@ function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white text-3xl"
+          type="button"
+          onClick={() => setMenuOpen((previous) => !previous)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          className="lg:hidden text-white text-3xl hover:text-cyan-400 transition"
         >
 
           {menuOpen ? <HiX /> : <HiMenu />}
@@ -90,12 +96,15 @@ function Navbar() {
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#111827] border-t border-gray-800">
+        <div
+          id="mobile-navigation"
+          className="lg:hidden bg-[#111827] border-t border-gray-800"
+        >
 
           <ul className="flex flex-col items-center py-6 gap-6">
 
-            {navLinks.map((link, index) => (
-              <li key={index}>
+            {navLinks.map((link) => (
+              <li key={link.name}>
 
                 <a
                   href={link.path}
